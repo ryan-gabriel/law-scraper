@@ -1,0 +1,38 @@
+{
+    "name": "lexipulse-scraper",
+    "version": "1.0.0",
+    "description": "Indonesian law PDF scraper for RAG pipeline",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "tsc",
+        "scrape": "ts-node src/index.ts scrape",
+        "verify": "ts-node src/index.ts verify",
+        "dev": "ts-node src/index.ts",
+        "mass-scrape": "ts-node src/mass-scraper.ts",
+        "ci-scrape": "ts-node src/ci-scraper.ts"
+    },
+    "keywords": [
+        "scraper",
+        "indonesian-law",
+        "rag",
+        "pinecone"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@pinecone-database/pinecone": "^6.1.3",
+        "axios": "^1.7.9",
+        "cheerio": "^1.0.0",
+        "commander": "^13.1.0",
+        "dotenv": "^17.2.3",
+        "llamaindex": "^0.12.1",
+        "p-limit": "^6.2.0",
+        "pdf-parse": "^1.1.1"
+    },
+    "devDependencies": {
+        "@types/node": "^25.0.9",
+        "@types/pdf-parse": "^1.1.4",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}

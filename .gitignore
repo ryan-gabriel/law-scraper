@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/pdfs/
+logs/
+.env
+*.log
+
+# Keep progress.json for CI resume capability
+!data/progress.json

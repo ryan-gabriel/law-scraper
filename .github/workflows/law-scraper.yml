@@ -1,0 +1,51 @@
+name: Law Scraper
+
+on:
+  schedule:
+    # Run every 4 hours
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+    # Allow manual trigger
+    inputs:
+      batch_size:
+        description: 'Number of files per batch'
+        required: false
+        default: '400'
+
+env:
+  PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+  PINECONE_INDEX: ${{ secrets.PINECONE_INDEX }}
+  BATCH_SIZE: ${{ github.event.inputs.batch_size || '400' }}
+  PINECONE_DELAY_MS: '60000'
+  SCRAPE_DELAY_MS: '2000'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360  # 6 hour timeout
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run CI Scraper
+        run: npm run ci-scrape
+
+      - name: Commit progress
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/progress.json
+          git diff --staged --quiet || git commit -m "chore: update scraping progress [skip ci]"
+          git push
