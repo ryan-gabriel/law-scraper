@@ -2,20 +2,21 @@ name: Law Scraper
 
 on:
   schedule:
-    # Run every 4 hours
-    - cron: '0 */4 * * *'
+    # Run every 4.5 hours (alternating between full hours and half hours)
+    - cron: '0 0,9,18 * * *'      # 00:00, 09:00, 18:00 UTC
+    - cron: '30 4,13,22 * * *'    # 04:30, 13:30, 22:30 UTC
   workflow_dispatch:
     # Allow manual trigger
     inputs:
       batch_size:
         description: 'Number of files per batch'
         required: false
-        default: '400'
+        default: '200'
 
 env:
   PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
   PINECONE_INDEX: ${{ secrets.PINECONE_INDEX }}
-  BATCH_SIZE: ${{ github.event.inputs.batch_size || '400' }}
+  BATCH_SIZE: ${{ github.event.inputs.batch_size || '200' }}
   PINECONE_DELAY_MS: '60000'
   SCRAPE_DELAY_MS: '2000'
 

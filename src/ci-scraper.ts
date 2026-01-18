@@ -22,7 +22,7 @@ dotenv.config();
 
 const BASE_URL = 'https://peraturan.go.id';
 const SEARCH_URL = `${BASE_URL}/cari`;
-const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || '400', 10);
+const BATCH_SIZE = parseInt(process.env.BATCH_SIZE || '200', 10);
 const PINECONE_DELAY_MS = parseInt(process.env.PINECONE_DELAY_MS || '60000', 10);
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const PDF_DIR = path.join(DATA_DIR, 'pdfs');
