@@ -1,52 +1,52 @@
-name: Law Scraper
+# name: Law Scraper
 
-on:
-  schedule:
-    # Run every 4.5 hours (alternating between full hours and half hours)
-    - cron: '0 0,9,18 * * *'      # 00:00, 09:00, 18:00 UTC
-    - cron: '30 4,13,22 * * *'    # 04:30, 13:30, 22:30 UTC
-  workflow_dispatch:
-    # Allow manual trigger
-    inputs:
-      batch_size:
-        description: 'Number of files per batch'
-        required: false
-        default: '200'
+# on:
+#   schedule:
+#     # Run every 4.5 hours (alternating between full hours and half hours)
+#     - cron: '0 0,9,18 * * *'      # 00:00, 09:00, 18:00 UTC
+#     - cron: '30 4,13,22 * * *'    # 04:30, 13:30, 22:30 UTC
+#   workflow_dispatch:
+#     # Allow manual trigger
+#     inputs:
+#       batch_size:
+#         description: 'Number of files per batch'
+#         required: false
+#         default: '200'
 
-env:
-  PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
-  PINECONE_INDEX: ${{ secrets.PINECONE_INDEX }}
-  BATCH_SIZE: ${{ github.event.inputs.batch_size || '200' }}
-  PINECONE_DELAY_MS: '60000'
-  SCRAPE_DELAY_MS: '2000'
+# env:
+#   PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+#   PINECONE_INDEX: ${{ secrets.PINECONE_INDEX }}
+#   BATCH_SIZE: ${{ github.event.inputs.batch_size || '200' }}
+#   PINECONE_DELAY_MS: '60000'
+#   SCRAPE_DELAY_MS: '2000'
 
-jobs:
-  scrape:
-    runs-on: ubuntu-latest
-    timeout-minutes: 360  # 6 hour timeout
+# jobs:
+#   scrape:
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 360  # 6 hour timeout
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
+#         with:
+#           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: '20'
+#           cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+#       - name: Install dependencies
+#         run: npm ci
 
-      - name: Run CI Scraper
-        run: npm run ci-scrape
+#       - name: Run CI Scraper
+#         run: npm run ci-scrape
 
-      - name: Commit progress
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add data/progress.json
-          git diff --staged --quiet || git commit -m "chore: update scraping progress [skip ci]"
-          git push
+#       - name: Commit progress
+#         run: |
+#           git config --local user.email "github-actions[bot]@users.noreply.github.com"
+#           git config --local user.name "github-actions[bot]"
+#           git add data/progress.json
+#           git diff --staged --quiet || git commit -m "chore: update scraping progress [skip ci]"
+#           git push
